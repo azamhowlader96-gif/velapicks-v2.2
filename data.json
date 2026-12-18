@@ -1,0 +1,97 @@
+{
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "heroBanners": [
+    {
+      "image": "./hero1.jpg",
+      "fallback": "https://unsplash.com",
+      "badge": "ROYAL MEN'S COLLECTION",
+      "title": "Tailored Luxury & Timeless Style",
+      "subtitle": "Handpicked global & local menswear curated for modern gentlemen."
+    },
+    {
+      "image": "./hero2.jpg",
+      "fallback": "https://unsplash.com",
+      "badge": "EXECUTIVE ESSENTIALS",
+      "title": "Precision Watches & Italian Leather",
+      "subtitle": "Authentic timepieces and accessories from verified marketplaces."
+    },
+    {
+      "image": "./hero3.jpg",
+      "fallback": "https://unsplash.com",
+      "badge": "EXCLUSIVE DEALS",
+      "title": "Smart Tech & Signature Eyewear",
+      "subtitle": "Shop direct from Amazon, Daraz & official partner stores."
+    }
+  ],
+  "adNetworks": {
+    "adsterraTopBannerCode": "",
+    "adsterraNativeCode": "",
+    "adsterraSocialBarUrl": "",
+    "monetagScriptUrl": "",
+    "monetagZoneId": "",
+    "adsenseClient": ""
+  },
+  "products": [
+    {
+      "id": "vp-101",
+      "title": "Royal Emerald Chronograph Men's Watch",
+      "category": "Luxury Watches",
+      "priceUSD": 89,
+      "oldPriceUSD": 129,
+      "image": "https://unsplash.com",
+      "url": "https://amazon.com",
+      "marketplace": "Amazon",
+      "type": "affiliate",
+      "flash": true
+    },
+    {
+      "id": "vp-102",
+      "title": "Tailored Charcoal Slim-Fit Blazer",
+      "category": "Men's Fashion",
+      "priceUSD": 45,
+      "oldPriceUSD": 65,
+      "image": "https://unsplash.com",
+      "url": "https://daraz.com.bd",
+      "marketplace": "Daraz",
+      "type": "affiliate",
+      "flash": true
+    },
+    {
+      "id": "vp-103",
+      "title": "Classic Aviator Gold-Frame Sunglasses",
+      "category": "Designer Glasses",
+      "priceUSD": 32,
+      "oldPriceUSD": 49,
+      "image": "https://unsplash.com",
+      "url": "https://amazon.com",
+      "marketplace": "Amazon",
+      "type": "affiliate",
+      "flash": false
+    },
+    {
+      "id": "vp-104",
+      "title": "Handcrafted Full-Grain Leather Messenger Bag",
+      "category": "Leather Bags",
+      "priceUSD": 68,
+      "oldPriceUSD": 95,
+      "image": "https://unsplash.com",
+      "url": "https://amazon.com",
+      "marketplace": "Amazon",
+      "type": "affiliate",
+      "flash": false
+    },
+    {
+      "id": "vp-105",
+      "title": "Free Global Rewards & Shopping Cashback App",
+      "category": "Free Apps & Offers",
+      "priceUSD": 0,
+      "oldPriceUSD": 0,
+      "image": "https://unsplash.com",
+      "url": "https://daraz.com.bd",
+      "marketplace": "Official Offer",
+      "type": "cpa",
+      "flash": true
+    }
+  ],
+  "sponsoredAds": []
+}
