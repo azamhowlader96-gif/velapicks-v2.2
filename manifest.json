@@ -1,0 +1,18 @@
+{
+  "name": "VELA PICKS — Global & Local Luxury Affiliate Store",
+  "short_name": "VELA PICKS",
+  "description": "Curated luxury men's fashion, watches, smart tech, local deals & verified free offers.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#04120e",
+  "theme_color": "#d4af37",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%2304120e'/%3E%3Crect x='24' y='24' width='464' height='464' rx='80' fill='none' stroke='%23d4af37' stroke-width='16'/%3E%3Ctext x='256' y='320' font-family='serif' font-size='240' font-weight='bold' fill='%23d4af37' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
