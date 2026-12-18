@@ -4,7 +4,7 @@ window.VELA_CONFIG = {
   siteUrl: "https://github.io",
   
   // SHA-256 Hash for Default Owner PIN: "2026"
-  ownerPinHash: "91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+  ownerPinHash: "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab",
   maxPinAttempts: 5,
   lockoutMinutes: 15,
 
