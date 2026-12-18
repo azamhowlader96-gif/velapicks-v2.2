@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>VELA PICKS — Global & Local Luxury Affiliate Store</title>
+  <meta name="description" content="VELA PICKS curates luxury men's fashion, watches, smart tech, local deals & verified free offers from Amazon, Daraz & official partners." />
+  <meta name="theme-color" content="#04120e" />
+
+  <!-- Hardened Content Security Policy (Allows Adsterra, Monetag, AdSense, GitHub API & Unsplash safely) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://github.com https:;" />
+
+  <!-- Multi-country Hreflang & Canonical SEO -->
+  <link rel="canonical" href="https://github.io" />
+  <link rel="alternate" hreflang="en" href="https://github.io" />
+  <link rel="alternate" hreflang="bn-BD" href="https://github.io" />
+  <link rel="alternate" hreflang="x-default" href="https://github.io" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Luxury Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script id="dynamic-schema" type="application/ld+json">{}</script>
+</head>
+<body>
+
+  <!-- Top Luxury Navigation Bar -->
+  <header class="glass-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="VELA PICKS Home">
+        <span class="brand-emblem">V</span>
+        <div class="brand-text">
+          <h1>VELA PICKS</h1>
+          <span class="brand-tag">CURATED LUXURY &amp; DEALS</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button id="currencyToggleBtn" class="gold-outline-btn" type="button" title="Switch Currency">
+          🌐 <span id="currentCurrencyLabel">USD ($)</span>
+        </button>
+        <button id="openAdvertiseBtn" class="gold-solid-btn" type="button">
+          📢 Advertise
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Continuous 3-Slide Luxury Men's Fashion Hero Carousel -->
+    <section class="hero-carousel-section" aria-label="Featured Men's Fashion">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slides-track" id="heroSlidesTrack">
+          <!-- Slides injected dynamically by app.js with fallback protection -->
+        </div>
+
+        <button class="slider-arrow prev-arrow" id="heroPrevBtn" type="button" aria-label="Previous Slide">&#10094;</button>
+        <button class="slider-arrow next-arrow" id="heroNextBtn" type="button" aria-label="Next Slide">&#10095;</button>
+
+        <div class="slider-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <!-- High-CTR Top Ad Slot (Adsterra / Monetag / AdSense / Affiliate Fallback) -->
+    <section class="container ad-wrapper">
+      <div class="ad-label">SPONSORED PARTNER SPOTLIGHT</div>
+      <div id="topAdSlot" class="luxury-ad-frame"></div>
+    </section>
+    <!-- Search, Flash Filter & 9-Category Strip -->
+    <section class="container filter-section">
+      <div class="search-bar-row">
+        <input type="search" id="searchInput" class="glass-input" placeholder="Search watches, fashion, tech, free apps..." aria-label="Search products" />
+        <button id="flashFilterBtn" class="flash-btn" type="button">⚡ Flash Deals</button>
+      </div>
+
+      <div class="category-strip" id="categoryStrip" role="tablist">
+        <button class="cat-pill active" data-category="All Picks">All Picks <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Men's Fashion">Men's Fashion <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Luxury Watches">Luxury Watches <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Designer Glasses">Designer Glasses <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Leather Bags">Leather Bags <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Italian Shoes">Italian Shoes <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Smart Tech">Smart Tech <span class="cat-count">0</span></button>
+        <button class="cat-pill" data-category="Home & Creator">Home &amp; Creator <span class="cat-count">0</span></button>
+        <button class="cat-pill cpa-pill" data-category="Free Apps & Offers">🎁 Free Apps &amp; Offers <span class="cat-count">0</span></button>
+      </div>
+    </section>
+
+    <!-- Active Partner & Local Merchant Spotlight -->
+    <section class="container" id="sponsoredSection" style="display:none;">
+      <div class="section-head">
+        <h2>✨ Featured Partner &amp; Local Offers</h2>
+      </div>
+      <div class="sponsored-grid" id="sponsoredGrid"></div>
+    </section>
+
+    <!-- Main Curated Product & Offer Grid (Includes In-Feed Native Ads after every 4th item) -->
+    <section class="container products-section">
+      <div class="section-head">
+        <h2 id="activeCategoryTitle">All Curated Picks</h2>
+        <span id="resultCountText" class="muted-text">Loading collection...</span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Buyer Protection & Affiliate Disclosure Banner -->
+    <section class="container disclosure-section">
+      <div class="glass-card disclosure-box">
+        <h3>🛡️ Buyer Protection &amp; Official Affiliate Disclosure</h3>
+        <p>
+          <strong>VELA PICKS</strong> is an independent global &amp; local curation storefront. We <strong>never</strong> collect direct product payments, card details, or mobile banking transfers from shoppers. Every purchase or free offer redirects you securely to verified official marketplaces (Amazon, Daraz, AliExpress, eBay, Rokomari, or official partners) where we may earn a small commission at zero extra cost to you.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dismissible Sticky Mobile Bottom Ad Banner -->
+  <div id="stickyBottomAd" class="sticky-bottom-ad">
+    <button id="closeStickyAdBtn" class="close-sticky-btn" type="button" aria-label="Close Ad">&times;</button>
+    <div id="stickyAdContent" class="sticky-ad-inner"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="glass-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="gold-text">VELA PICKS</strong>
+        <p class="muted-text">Official Business Contact: <a href="mailto:contact@velapicks.com" class="gold-link">contact@velapicks.com</a></p>
+      </div>
+      <div class="footer-links">
+        <button id="openOwnerBtn" class="owner-lock-btn" type="button">🔒 Owner</button>
+      </div>
+    </div>
+  </footer>
+  <!-- Self-Serve Advertise & Local Merchant Modal -->
+  <div id="advertiseModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>📢 Partner &amp; Local Seller Spotlight</h3>
+        <button class="close-modal-btn" data-close="advertiseModal" type="button">&times;</button>
+      </div>
+      <p class="muted-text">Feature your store, Facebook page, or product on VELA PICKS.</p>
+      <div class="package-badges">
+        <span class="pkg-badge">7 Days: $15 / ৳1,800</span>
+        <span class="pkg-badge">30 Days: $45 / ৳5,400</span>
+      </div>
+      <form id="advertiseForm" class="stack-form">
+        <input type="text" id="adHoneypot" name="website_url_hp" style="display:none;" tabindex="-1" autocomplete="off" />
+        <input type="text" id="adBrandName" class="glass-input" placeholder="Brand / Facebook Page Name *" required />
+        <input type="text" id="adHeadline" class="glass-input" placeholder="Offer Headline (e.g., 30% Off Men's Watches) *" required />
+        <input type="url" id="adTargetUrl" class="glass-input" placeholder="Destination Link (Page, WhatsApp, or Store URL) *" required />
+        <select id="adDuration" class="glass-input">
+          <option value="7">7-Day Spotlight ($15 / ৳1,800)</option>
+          <option value="30">30-Day Spotlight ($45 / ৳5,400)</option>
+        </select>
+        <label class="file-upload-label">
+          📷 Upload Banner / Product Photo (Optional)
+          <input type="file" id="adImageFile" accept="image/*" />
+        </label>
+        <p class="payment-note">Payment Methods: Payoneer / Wise / USDT (TRC20) / Local Transfer via <strong>contact@velapicks.com</strong></p>
+        <button type="submit" class="gold-solid-btn full-width">Submit Partner Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 24/7 Bilingual Concierge Widget -->
+  <button id="conciergeToggleBtn" class="concierge-fab" type="button" aria-label="24/7 Support Concierge">
+    💬 Concierge
+  </button>
+
+  <div id="conciergeBox" class="concierge-panel glass-card" aria-hidden="true">
+    <div class="modal-header">
+      <h4>✨ VELA 24/7 Concierge (EN / বাংলা)</h4>
+      <button id="closeConciergeBtn" class="close-modal-btn" type="button">&times;</button>
+    </div>
+    <div id="conciergeMessages" class="concierge-body">
+      <div class="bot-msg">
+        Welcome to <strong>VELA PICKS</strong>! Need help with an order, refund, or finding a deal?<br/>
+        <strong>স্বাগতম!</strong> অর্ডার বা রিফান্ড সংক্রান্ত তথ্যের জন্য নিচের বাটনে ক্লিক করুন:
+      </div>
+    </div>
+    <div class="concierge-quick-btns">
+      <button type="button" class="quick-help-btn" data-topic="amazon">Amazon Help</button>
+      <button type="button" class="quick-help-btn" data-topic="daraz">Daraz BD Help</button>
+      <button type="button" class="quick-help-btn" data-topic="refund">Refund Policy / রিফান্ড</button>
+    </div>
+  </div>
+
+  <!-- PIN-Protected Owner Command Center Modal -->
+  <div id="ownerModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card glass-card owner-modal-wide">
+      <div class="modal-header">
+        <h3>🔐 VELA PICKS Owner Command Center</h3>
+        <button class="close-modal-btn" data-close="ownerModal" type="button">&times;</button>
+      </div>
+
+      <!-- PIN Login View -->
+      <div id="ownerLoginView">
+        <p class="muted-text">Enter Owner Security PIN (SHA-256 Protected):</p>
+        <form id="ownerPinForm" class="stack-form">
+          <input type="password" id="ownerPinInput" class="glass-input" placeholder="Enter PIN" inputmode="numeric" required />
+          <p id="pinErrorMsg" class="error-text"></p>
+          <button type="submit" class="gold-solid-btn full-width">Unlock Command Center</button>
+        </form>
+      </div>
+
+      <!-- Authenticated Owner Dashboard View -->
+      <div id="ownerDashboardView" style="display:none;">
+        <div class="owner-tabs">
+          <button type="button" class="owner-tab active" data-tab="tabProducts">+ Product / CPA</button>
+          <button type="button" class="owner-tab" data-tab="tabAdsBanners">Ads &amp; Sliders</button>
+          <button type="button" class="owner-tab" data-tab="tabPayouts">💰 Earnings Hub</button>
+          <button type="button" class="owner-tab" data-tab="tabViral">🚀 Viral Share</button>
+          <button type="button" class="owner-tab" data-tab="tabGithub">⚙️ GitHub Sync</button>
+        </div>
+
+        <!-- Tab 1: Add Product / CPA / Local Seller -->
+        <div id="tabProducts" class="owner-tab-pane active">
+          <form id="addProductForm" class="stack-form">
+            <input type="text" id="prodTitle" class="glass-input" placeholder="Product or Free Offer Title *" required />
+            <div class="two-col">
+              <select id="prodCategory" class="glass-input">
+                <option value="Men's Fashion">Men's Fashion</option>
+                <option value="Luxury Watches">Luxury Watches</option>
+                <option value="Designer Glasses">Designer Glasses</option>
+                <option value="Leather Bags">Leather Bags</option>
+                <option value="Italian Shoes">Italian Shoes</option>
+                <option value="Smart Tech">Smart Tech</option>
+                <option value="Home & Creator">Home &amp; Creator</option>
+                <option value="Free Apps & Offers">Free Apps &amp; Offers (CPA)</option>
+              </select>
+              <select id="prodType" class="glass-input">
+                <option value="affiliate">Affiliate Product</option>
+                <option value="cpa">Free App / CPA Offer</option>
+                <option value="local">Local Merchant Listing</option>
+              </select>
+            </div>
+            <div class="two-col">
+              <input type="number" id="prodPrice" class="glass-input" placeholder="Price USD (0 for Free)" step="0.01" value="0" required />
+              <input type="number" id="prodOldPrice" class="glass-input" placeholder="Old Price USD (Optional)" step="0.01" value="0" />
+            </div>
+            <input type="url" id="prodUrl" class="glass-input" placeholder="Affiliate, CPA, or Seller Link *" required />
+            <input type="text" id="prodMarketplace" class="glass-input" placeholder="Store Name (e.g., Amazon, Daraz, Official Offer)" value="Amazon" />
+            <label class="file-upload-label">
+              📷 Upload Product Photo from Gallery (Auto-Compressed)
+              <input type="file" id="prodImageFile" accept="image/*" />
+            </label>
+            <input type="url" id="prodImageUrl" class="glass-input" placeholder="Or Paste Direct Image URL (Optional)" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="prodFlash" /> Mark as ⚡ Flash Deal
+            </label>
+            <button type="submit" class="gold-solid-btn full-width">Publish Live to GitHub</button>
+          </form>
+          <div id="ownerProductList" class="manage-list"></div>
+        </div>
+        <!-- Tab 2: Ad Networks (CPC/CPM) & 3-Slide Hero Banners -->
+        <div id="tabAdsBanners" class="owner-tab-pane">
+          <h4>💰 CPC / CPM Ad Network Keys (Adsterra / Monetag / AdSense)</h4>
+          <form id="adNetworkForm" class="stack-form">
+            <input type="text" id="cfgAdsterraTop" class="glass-input" placeholder="Adsterra Top Banner HTML/Script Code" />
+            <input type="text" id="cfgAdsterraNative" class="glass-input" placeholder="Adsterra In-Feed Native Banner Code" />
+            <input type="url" id="cfgAdsterraSocial" class="glass-input" placeholder="Adsterra Social Bar / Popunder Script URL" />
+            <input type="url" id="cfgMonetagUrl" class="glass-input" placeholder="Monetag In-Page Push Script URL" />
+            <input type="text" id="cfgAdsenseClient" class="glass-input" placeholder="Google AdSense Publisher ID (ca-pub-xxx)" />
+            <button type="submit" class="gold-solid-btn full-width">Save Ad Network Settings</button>
+          </form>
+
+          <hr class="gold-divider" />
+          <h4>🖼️ Update 3-Slide Hero Banners (Gallery Upload)</h4>
+          <form id="heroBannerForm" class="stack-form">
+            <select id="heroSlideIndex" class="glass-input">
+              <option value="0">Slide 1 (Hero 1)</option>
+              <option value="1">Slide 2 (Hero 2)</option>
+              <option value="2">Slide 3 (Hero 3)</option>
+            </select>
+            <input type="text" id="heroSlideTitle" class="glass-input" placeholder="Slide Headline (Optional)" />
+            <label class="file-upload-label">
+              📷 Choose Banner Image from Gallery
+              <input type="file" id="heroSlideFile" accept="image/*" required />
+            </label>
+            <button type="submit" class="gold-outline-btn full-width">Update Hero Slide</button>
+          </form>
+
+          <hr class="gold-divider" />
+          <h4>📢 Active Sponsored Ads</h4>
+          <div id="ownerSponsoredList" class="manage-list"></div>
+        </div>
+
+        <!-- Tab 3: Earnings & Payout Hub -->
+        <div id="tabPayouts" class="owner-tab-pane">
+          <h4>🏦 Official Publisher &amp; Affiliate Dashboards</h4>
+          <div id="payoutDashboardLinks" class="payout-grid"></div>
+          <div class="glass-card info-mini">
+            <strong>🇧🇩 Bangladesh Withdrawal Guide:</strong>
+            <p>Adsterra &amp; Monetag allow withdrawals starting from <strong>$5</strong> via <strong>USDT (TRC20 / Binance)</strong> which converts directly to <strong>bKash / Nagad</strong> via P2P, or via Payoneer &amp; Bank Wire.</p>
+          </div>
+          <h4>📝 Private Local Payout Log (Stored Only on Your Device)</h4>
+          <div class="two-col">
+            <input type="text" id="payoutNoteInput" class="glass-input" placeholder="e.g., Adsterra $12 USDT received" />
+            <button type="button" id="addPayoutNoteBtn" class="gold-solid-btn">Save Note</button>
+          </div>
+          <div id="payoutNotesList" class="manage-list"></div>
+        </div>
+
+        <!-- Tab 4: Free Traffic & Viral Marketing Generator -->
+        <div id="tabViral" class="owner-tab-pane">
+          <h4>🚀 Free Traffic &amp; Viral Post Generator</h4>
+          <p class="muted-text">Generate high-converting English &amp; Bangla posts for Facebook Reels, Pinterest, YouTube Shorts &amp; WhatsApp:</p>
+          <select id="viralProductSelect" class="glass-input"></select>
+          <button type="button" id="generateViralBtn" class="gold-solid-btn full-width">Generate Viral Captions &amp; Hashtags</button>
+          <textarea id="viralOutputBox" class="glass-input" rows="6" readonly placeholder="Your viral social media post will appear here..."></textarea>
+          <button type="button" id="copyViralBtn" class="gold-outline-btn full-width">📋 Copy Caption</button>
+        </div>
+
+        <!-- Tab 5: GitHub Auto-Sync & Self-Healing Repair -->
+        <div id="tabGithub" class="owner-tab-pane">
+          <h4>⚙️ One-Time GitHub Auto-Publish Setup</h4>
+          <form id="githubSyncForm" class="stack-form">
+            <input type="text" id="ghOwner" class="glass-input" placeholder="GitHub Username (e.g., azamhowlader96-gif)" required />
+            <input type="text" id="ghRepo" class="glass-input" placeholder="Repository Name (e.g., vela-picks)" required />
+            <input type="password" id="ghToken" class="glass-input" placeholder="Fine-Grained Token (contents: write)" required />
+            <button type="submit" class="gold-solid-btn full-width">Save GitHub Credentials Locally</button>
+          </form>
+          <p id="ghStatusMsg" class="muted-text"></p>
+          <hr class="gold-divider" />
+          <button type="button" id="autoRepairBtn" class="gold-outline-btn full-width">🛠️ Run Self-Healing Auto-Repair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Core Scripts -->
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
